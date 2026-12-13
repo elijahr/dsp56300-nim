@@ -1,3 +1,25 @@
+# Default: ignore all dotfiles and dotdirectories
+.*
+
+# Explicit dotfile opt-ins (tracked template standards)
+!.gitignore
+!.editorconfig
+!.envrc
+!.nim-version
+!.pre-commit-config.yaml
+!.copier-answers.yml
+!.github/
+!.momus.yaml
+
+# Swarm ceremony and transient files
+garden.toml
+garden-swarm.json
+garden-prompts.md
+implementation_plan.md
+understanding.md
+audit_report.md
+adversarial_code_review_plan.md
+
 # Generated output
 /build/
 /build-asan/
@@ -5,6 +27,9 @@
 *.a
 *.o
 *.obj
+
+# Build caches & binaries
+nimcache/
 *.exe
 *.out
 *.dylib
@@ -18,17 +43,11 @@ tests/t0_*
 tests/megatest
 !tests/megatest.nim
 
-nimcache/
 testresults/
 nimblecache/
 .nimble/
 htmldocs/
 site/
-
-# OS / Editor files
-.DS_Store
-.idea/
-.vscode/
 *.swp
 justfile.local
 outputGotten.txt
